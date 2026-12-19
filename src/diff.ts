@@ -109,3 +109,38 @@ export function renderPromptDiffMarkdown(report: PromptDiffReport): string {
     `| **Guardrails Removed** | ${report.guardrailsRemoved.length === 0 ? "0" : `⚠️ ${report.guardrailsRemoved.join(", ")}`} |`,
   ].join("\n");
 }
+
+function escapeHtml(s: string): string {
+  return s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+export function renderPromptDiffHtml(report: PromptDiffReport, title = "promptdiff Report"): string {
+  const color = report.breaking ? "#ef4444" : "#22c55e";
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><title>${escapeHtml(title)}</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0b1020; color: #e2e8f0; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 32px 20px; }
+  .card { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 20px; margin-top: 16px; }
+  .pill { display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 800; color: ${color}; border: 1px solid ${color}; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .m { background: #0f172a; border: 1px solid #1e293b; border-radius: 10px; padding: 12px; }
+  .k { font-size: 12px; color: #94a3b8; } .v { font-size: 20px; font-weight: 700; margin-top: 4px; }
+</style></head>
+<body><div class="wrap">
+  <h1>${escapeHtml(title)}</h1>
+  <span class="pill">${report.breaking ? "BREAKING" : "SAFE"}</span>
+  <div class="card"><div class="grid">
+    <div class="m"><div class="k">Tokens</div><div class="v">${report.beforeTokens} &rarr; ${report.afterTokens}</div></div>
+    <div class="m"><div class="k">Prefix Reused</div><div class="v">${report.sharedPrefixPct}%</div></div>
+    <div class="m"><div class="k">Vars Added</div><div class="v">+${report.varsAdded.length}</div></div>
+    <div class="m"><div class="k">Guardrails Removed</div><div class="v">${report.guardrailsRemoved.length}</div></div>
+  </div></div>
+</div></body></html>`;
+}
