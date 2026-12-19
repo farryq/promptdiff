@@ -1,0 +1,51 @@
+{
+  "name": "@farryq/promptdiff",
+  "version": "0.1.0",
+  "description": "Zero-dependency semantic prompt diff & variable-contract checker — compare two prompt templates for added/removed {{vars}}, safety guardrails, cache-prefix reuse %, token & cost deltas.",
+  "type": "module",
+  "license": "MIT",
+  "author": "farryq",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/farryq/promptdiff.git"
+  },
+  "homepage": "https://github.com/farryq/promptdiff#readme",
+  "bugs": {
+    "url": "https://github.com/farryq/promptdiff/issues"
+  },
+  "keywords": [
+    "prompt-engineering",
+    "diff",
+    "llm",
+    "prompt-caching",
+    "ai-agents",
+    "tokens",
+    "ci",
+    "cli"
+  ],
+  "bin": {
+    "promptdiff": "dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.4"
+  }
+}
