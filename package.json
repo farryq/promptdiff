@@ -1,6 +1,6 @@
 {
   "name": "@farryq/promptdiff",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Zero-dependency semantic prompt diff & variable-contract checker — compare two prompt templates for added/removed {{vars}}, safety guardrails, cache-prefix reuse %, token & cost deltas.",
   "type": "module",
   "license": "MIT",
