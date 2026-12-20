@@ -1,0 +1,29 @@
+name: "promptdiff Semantic Prompt Diff"
+description: "Diff prompt templates for added/removed {{vars}}, dropped safety guardrails & cache-prefix reuse % in CI."
+author: "farryq"
+branding:
+  icon: "git-compare"
+  color: "orange"
+inputs:
+  before:
+    description: "Baseline prompt template file"
+    required: true
+  after:
+    description: "Candidate prompt template file"
+    required: true
+  markdown-summary:
+    description: "Append Markdown diff report to GITHUB_STEP_SUMMARY"
+    required: false
+    default: "true"
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: "22"
+    - shell: bash
+      run: |
+        if [ "${{ inputs.markdown-summary }}" = "true" ]; then
+          npx -y @farryq/promptdiff@0.4.0 "${{ inputs.before }}" "${{ inputs.after }}" --markdown >> "$GITHUB_STEP_SUMMARY"
+        fi
+        npx -y @farryq/promptdiff@0.4.0 "${{ inputs.before }}" "${{ inputs.after }}" --ci

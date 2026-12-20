@@ -16,6 +16,16 @@ npx @farryq/promptdiff prompt.v1.md prompt.v2.md --ci --markdown
 npx @farryq/promptdiff --demo
 ```
 
+## GitHub Actions
+
+```yaml
+- uses: farryq/promptdiff@v0.4.0
+  with:
+    before: prompt.v1.md
+    after: prompt.v2.md
+    markdown-summary: "true"
+```
+
 ## License
 
 MIT © farryq
